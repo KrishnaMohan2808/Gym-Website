@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator | IronPulse Fitness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      .page-header {
+        padding: 150px 20px 80px;
+        text-align: center;
+        background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2000&auto=format&fit=crop') center/cover;
+      }
+      .page-title {
+        font-size: 4rem;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .page-title span { color: var(--primary); }
+
+      .calculator-container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.9rem;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        color: #fff;
+        font-family: var(--font-main);
+        font-size: 1rem;
+        transition: var(--transition-fast);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: rgba(255,255,255,0.1);
+      }
+
+      #resultArea {
+        display: none;
+        margin-top: 2rem;
+        padding: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        background: rgba(255,255,255,0.05);
+      }
+      
+      #bmiValue {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: var(--primary);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+
+      #bmiCategory {
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+      }
+      
+      .underweight { color: #3498db; }
+      .normal { color: #2ecc71; }
+      .overweight { color: #f39c12; }
+      .obese { color: #e74c3c; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar scrolled">
+      <div class="logo"><i class="fas fa-dumbbell"></i> Iron<span>Pulse</span></div>
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="bmi.html" style="color: var(--primary);">BMI Calculator</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <h1 class="page-title">BMI <span>Calculator</span></h1>
+      <p class="text-muted mt-2" style="font-size: 1.2rem; max-width: 600px; margin-inline: auto;">Calculate your Body Mass Index to determine your current health status and fitness starting point.</p>
+    </header>
+
+    <section class="container mt-4 mb-4">
+      <div class="glass-card calculator-container">
+        <form id="bmiForm">
+          <div class="form-group">
+            <label class="form-label" for="height">Height (in cm) *</label>
+            <input type="number" id="height" class="form-input" placeholder="e.g. 175" required min="50" max="300">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="weight">Weight (in kg) *</label>
+            <input type="number" id="weight" class="form-input" placeholder="e.g. 70" required min="20" max="500">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Calculate BMI</button>
+        </form>
+
+        <div id="resultArea">
+          <p class="text-muted text-sm text-uppercase">Your BMI is</p>
+          <div id="bmiValue">0.0</div>
+          <div id="bmiCategory">Unknown</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container text-center">
+        <p class="text-muted">&copy; 2024 IronPulse Fitness Kochi. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./src/main.js" type="module"></script>
+    <script>
+      // Vanilla JS logic for BMI Calculation
+      document.getElementById('bmiForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const heightCm = parseFloat(document.getElementById('height').value);
+        const weightKg = parseFloat(document.getElementById('weight').value);
+        
+        if(heightCm > 0 && weightKg > 0) {
+          const heightM = heightCm / 100;
+          const bmi = weightKg / (heightM * heightM);
+          
+          let category = '';
+          let colorClass = '';
+          
+          if(bmi < 18.5) {
+            category = 'Underweight';
+            colorClass = 'underweight';
+          } else if(bmi >= 18.5 && bmi < 24.9) {
+            category = 'Normal Weight';
+            colorClass = 'normal';
+          } else if(bmi >= 25 && bmi < 29.9) {
+            category = 'Overweight';
+            colorClass = 'overweight';
+          } else {
+            category = 'Obese';
+            colorClass = 'obese';
+          }
+          
+          const resultArea = document.getElementById('resultArea');
+          const valueDisplay = document.getElementById('bmiValue');
+          const categoryDisplay = document.getElementById('bmiCategory');
+          
+          valueDisplay.textContent = bmi.toFixed(2);
+          categoryDisplay.textContent = category;
+          categoryDisplay.className = colorClass;
+          
+          resultArea.style.display = 'block';
+          
+          // Add a simple animation effect
+          resultArea.style.opacity = '0';
+          resultArea.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            resultArea.style.transition = 'all 0.4s ease';
+            resultArea.style.opacity = '1';
+            resultArea.style.transform = 'translateY(0)';
+          }, 10);
+        }
+      });
+    </script>
+  </body>
+</html>

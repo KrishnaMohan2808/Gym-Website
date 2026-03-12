@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trainers | IronPulse Fitness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      .page-header {
+        padding: 150px 20px 80px;
+        text-align: center;
+        background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2000&auto=format&fit=crop') center/cover;
+      }
+      .page-title {
+        font-size: 4rem;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .page-title span { color: var(--primary); }
+
+      .trainers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        padding-top: 2rem;
+      }
+
+      .trainer-card {
+        text-align: center;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .trainer-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 350px;
+      }
+
+      .trainer-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition-normal);
+      }
+
+      .trainer-card:hover .trainer-img {
+        transform: scale(1.05);
+      }
+
+      .trainer-social {
+        position: absolute;
+        bottom: -50px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        padding: 2rem 0 1rem;
+        transition: var(--transition-normal);
+      }
+
+      .trainer-card:hover .trainer-social {
+        bottom: 0;
+      }
+
+      .trainer-social a {
+        background: var(--primary);
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: var(--transition-fast);
+      }
+
+      .trainer-social a:hover {
+        background: #fff;
+        color: var(--primary);
+      }
+
+      .trainer-info {
+        padding: 2rem;
+      }
+
+      .trainer-name {
+        font-size: 1.8rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .trainer-spec {
+        color: var(--primary);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar scrolled">
+      <div class="logo"><i class="fas fa-dumbbell"></i> Iron<span>Pulse</span></div>
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html" style="color: var(--primary);">Trainers</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="bmi.html">BMI Calculator</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <h1 class="page-title">Expert <span>Trainers</span></h1>
+      <p class="text-muted mt-2" style="font-size: 1.2rem; max-width: 600px; margin-inline: auto;">Our elite coaches are dedicated to helping you breach your limits and achieve greatness.</p>
+    </header>
+
+    <section class="container mt-4 mb-4">
+      <div class="trainers-grid">
+        <!-- Trainer 1 -->
+        <div class="glass-card trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1564259846660-f46ebfaec769?q=80&w=800&auto=format&fit=crop" class="trainer-img" alt="Rahul Menon">
+            <div class="trainer-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Rahul Menon</h3>
+            <p class="trainer-spec">Strength Coach</p>
+            <p class="text-muted">8+ Years Experience. Specializes in powerlifting and strength conditioning.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 2 -->
+        <div class="glass-card trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800&auto=format&fit=crop" class="trainer-img" alt="Anjali Nair">
+            <div class="trainer-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Anjali Nair</h3>
+            <p class="trainer-spec">Yoga Instructor</p>
+            <p class="text-muted">6+ Years Experience. Expert in Ashtanga and Vinyasa flow for flexibility.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 3 -->
+        <div class="glass-card trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=800&auto=format&fit=crop" class="trainer-img" alt="Arjun Das">
+            <div class="trainer-social">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="trainer-info">
+            <h3 class="trainer-name">Arjun Das</h3>
+            <p class="trainer-spec">CrossFit Trainer</p>
+            <p class="text-muted">5+ Years Experience. High-intensity specialist, focus on functional mobility.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="container text-center">
+        <p class="text-muted">&copy; 2024 IronPulse Fitness Kochi. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./src/main.js" type="module"></script>
+  </body>
+</html>

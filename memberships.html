@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memberships | IronPulse Fitness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      .page-header {
+        padding: 150px 20px 80px;
+        text-align: center;
+        background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1570829460005-c840387bb1ea?q=80&w=2000&auto=format&fit=crop') center/cover;
+      }
+      .page-title {
+        font-size: 4rem;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .page-title span { color: var(--primary); }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 2rem 0;
+      }
+
+      .pricing-card {
+        text-align: center;
+        padding: 3rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .pricing-card.popular {
+        border-color: var(--primary);
+        box-shadow: 0 0 20px rgba(255, 87, 34, 0.2);
+        transform: scale(1.02);
+      }
+      
+      @media (max-width: 768px) {
+        .pricing-card.popular { transform: none; }
+      }
+
+      .popular-badge {
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: var(--primary);
+        color: #fff;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .plan-price {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 2rem;
+        color: #fff;
+      }
+      
+      .plan-price span {
+        font-size: 1rem;
+        color: var(--text-muted);
+        font-weight: 400;
+      }
+
+      .plan-features {
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+
+      .plan-features li {
+        margin-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 0.5rem;
+      }
+
+      .plan-features i {
+        color: var(--primary);
+        margin-right: 10px;
+        width: 15px;
+      }
+      
+      .plan-features i.fa-times {
+        color: #555;
+      }
+      
+      .plan-features .disabled {
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar scrolled">
+      <div class="logo"><i class="fas fa-dumbbell"></i> Iron<span>Pulse</span></div>
+      <button class="hamburger"><i class="fas fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="memberships.html" style="color: var(--primary);">Memberships</a>
+        <a href="bmi.html">BMI Calculator</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <h1 class="page-title">Membership <span>Plans</span></h1>
+      <p class="text-muted mt-2" style="font-size: 1.2rem; max-width: 600px; margin-inline: auto;">Choose the plan that fits your fitness goals. No hidden fees, cancel anytime.</p>
+    </header>
+
+    <section class="container mt-4 mb-4">
+      <div class="pricing-grid">
+        <!-- Basic Plan -->
+        <div class="glass-card pricing-card">
+          <h3 class="plan-name">Basic</h3>
+          <div class="plan-price">₹1500<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Gym Access (6AM - 10PM)</li>
+            <li><i class="fas fa-check"></i> Standard Equipment</li>
+            <li><i class="fas fa-check"></i> Locker Room Access</li>
+            <li class="disabled"><i class="fas fa-times"></i> Group Classes</li>
+            <li class="disabled"><i class="fas fa-times"></i> Personal Trainer Sessions</li>
+          </ul>
+          <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="glass-card pricing-card popular">
+          <div class="popular-badge">POPULAR</div>
+          <h3 class="plan-name" style="color: #fff;">Pro</h3>
+          <div class="plan-price" style="color: var(--primary);">₹3000<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> 24/7 Gym Access</li>
+            <li><i class="fas fa-check"></i> All Premium Equipment</li>
+            <li><i class="fas fa-check"></i> Locker & Sauna Access</li>
+            <li><i class="fas fa-check"></i> Unlimited Group Classes</li>
+            <li class="disabled"><i class="fas fa-times"></i> Personal Trainer Sessions</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;">Select Plan</button>
+        </div>
+
+        <!-- Elite Plan -->
+        <div class="glass-card pricing-card">
+          <h3 class="plan-name">Elite</h3>
+          <div class="plan-price">₹5000<span>/month</span></div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> 24/7 Gym Access</li>
+            <li><i class="fas fa-check"></i> All Premium Equipment</li>
+            <li><i class="fas fa-check"></i> VIP Locker & Spa Access</li>
+            <li><i class="fas fa-check"></i> Unlimited Group Classes</li>
+            <li><i class="fas fa-check"></i> 4 Personal Trainer Sessions/mo</li>
+          </ul>
+          <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container text-center">
+        <p class="text-muted">&copy; 2024 IronPulse Fitness Kochi. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="./src/main.js" type="module"></script>
+  </body>
+</html>

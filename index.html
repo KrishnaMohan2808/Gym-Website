@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="IronPulse Fitness Kochi - Transform Your Body With Professional Trainers." />
+    <title>IronPulse Fitness | Train Hard. Transform Faster.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+      /* Hero Section Specific */
+      .hero {
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        padding-top: 80px;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.9));
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 0 20px;
+      }
+
+      .hero-title {
+        font-size: 5rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        animation: fadeInUp 1s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      
+      .hero-title span {
+        color: var(--primary);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-main);
+        margin-bottom: 2.5rem;
+        font-weight: 300;
+        animation: fadeInUp 1s ease-out 0.3s forwards;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .hero-btns {
+        animation: fadeInUp 1s ease-out 0.6s forwards;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        text-transform: uppercase;
+      }
+      
+      .section-title span {
+        color: var(--primary);
+      }
+
+      /* Services Snapshot */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background: var(--bg-card);
+        padding: 5rem 0;
+      }
+
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        text-align: center;
+        position: relative;
+      }
+
+      .testimonial-card i.fa-quote-left {
+        font-size: 2rem;
+        color: rgba(255, 87, 34, 0.2);
+        position: absolute;
+        top: 20px;
+        left: 20px;
+      }
+
+      .stars {
+        color: #FFC107;
+        margin: 1rem 0;
+      }
+
+      /* Footer */
+      footer {
+        background: #000;
+        padding: 4rem 2rem 2rem;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .footer-col h4 {
+        color: #fff;
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        transition: var(--transition-fast);
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        color: #fff;
+        transition: var(--transition-normal);
+      }
+
+      .social-icons a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+      
+      @media (max-width: 768px) {
+        .hero-title { font-size: 3rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-dumbbell"></i> Iron<span>Pulse</span>
+      </div>
+      <button class="hamburger">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="bmi.html">BMI Calculator</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Train Hard. Transform<br><span>Faster.</span></h1>
+        <p class="hero-subtitle">Transform Your Body With Professional Trainers in Kochi.</p>
+        <div class="hero-btns">
+          <a href="memberships.html" class="btn btn-primary">Join Now</a>
+          <a href="programs.html" class="btn btn-outline" style="margin-left: 1rem;">Explore Programs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Snapshot -->
+    <section class="container mt-4 mb-4">
+      <h2 class="section-title">Why Choose <span>Us</span></h2>
+      <div class="services-grid">
+        <div class="glass-card text-center">
+          <i class="fas fa-dumbbell service-icon"></i>
+          <h3>Modern Equipment</h3>
+          <p class="text-muted mt-2">State-of-the-art machines and free weights to maximize your workout potential.</p>
+        </div>
+        <div class="glass-card text-center">
+          <i class="fas fa-user-ninja service-icon"></i>
+          <h3>Expert Trainers</h3>
+          <p class="text-muted mt-2">Certified professionals to guide you through personalized fitness journeys.</p>
+        </div>
+        <div class="glass-card text-center">
+          <i class="fas fa-heartbeat service-icon"></i>
+          <h3>Diverse Programs</h3>
+          <p class="text-muted mt-2">From Yoga to CrossFit, we have a program tailored to your unique goals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Snapshot -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Success <span>Stories</span></h2>
+        <div class="test-grid">
+          <div class="glass-card testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p class="mt-2 text-main">"IronPulse completely changed my approach to fitness. The trainers here are incredibly knowledgeable and supportive. Lost 15kg in 4 months!"</p>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <h4>- Roshan T.</h4>
+            <p class="text-muted text-sm">Kochi resident</p>
+          </div>
+          <div class="glass-card testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p class="mt-2 text-main">"The CrossFit program is insane! Best gym community in Kochi. Highly recommend to anyone looking to push their limits."</p>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <h4>- Priya S.</h4>
+            <p class="text-muted text-sm">Fitness Enthusiast</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container text-center mb-4 mt-4">
+      <div class="glass-card" style="padding: 4rem 2rem; border-color: var(--primary);">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to start your journey?</h2>
+        <p class="text-muted mb-2">Join IronPulse Fitness today and get 20% off your first month!</p>
+        <a href="memberships.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 3rem;">View Plans</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo">
+            <i class="fas fa-dumbbell"></i> Iron<span>Pulse</span>
+          </div>
+          <p class="text-muted mt-2">The premier fitness destination in Kochi. We don't just build bodies, we forge unbreakable mindsets.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="trainers.html">Our Trainers</a></li>
+            <li><a href="memberships.html">Memberships</a></li>
+            <li><a href="bmi.html">BMI Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul class="footer-links">
+            <li class="text-muted"><i class="fas fa-map-marker-alt"></i> MG Road, Kochi, Kerala</li>
+            <li class="text-muted"><i class="fas fa-phone"></i> +91 98765 43210</li>
+            <li class="text-muted"><i class="fas fa-envelope"></i> info@ironpulse.in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 IronPulse Fitness Kochi. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+    <script>
+      // Automatically load hero image generated dynamically
+      document.addEventListener('DOMContentLoaded', () => {
+        const heroSection = document.getElementById('hero-section');
+        heroSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2000&auto=format&fit=crop')";
+      });
+    </script>
+  </body>
+</html>
